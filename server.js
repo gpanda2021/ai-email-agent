@@ -1,12 +1,25 @@
 const express = require("express")
 const cors = require("cors")
+const path = require("path")
 const analyzeEmail = require("./aiProcessor")
 
 const app = express()
+app.get("/test", (req,res)=>{
+  res.send("Server working")
+})
 
 app.use(cors())
 app.use(express.json())
 
+// Serve static files
+app.use(express.static(path.join(__dirname, "public")))
+
+// Root route
+app.get("/", (req, res) => {
+  res.sendFile(path.join(__dirname, "public", "index.html"))
+})
+
+// API route
 app.post("/analyze-email", async (req,res)=>{
 
   const {message} = req.body
@@ -31,6 +44,6 @@ app.post("/analyze-email", async (req,res)=>{
 
 })
 
-app.listen(3000, ()=>{
-  console.log("AI Email Agent running on port 3000")
+app.listen(5000, ()=>{
+  console.log("AI Email Agent running on port 5000")
 })
